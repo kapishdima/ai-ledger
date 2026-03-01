@@ -1,0 +1,42 @@
+# Source files
+*.ts
+!*.d.ts
+lib/
+
+# Config files
+tsconfig.json
+drizzle.config.ts
+
+# Development
+tests/
+*.test.js
+*.spec.js
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Database (local only)
+*.db
+*.db-shm
+*.db-wal
+
+# Turbo
+.turbo/

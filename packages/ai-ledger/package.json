@@ -1,0 +1,57 @@
+{
+  "name": "@kapishdima/ai-ledger",
+  "version": "0.0.12",
+  "description": "AI provider balance and spending tracker for OpenCode",
+  "type": "module",
+  "main": "dist/plugin.js",
+  "bin": {
+    "ai-ledger": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "bun build plugin.ts --outdir dist --target bun && bun build cli.ts --outdir dist --target bun",
+    "build:types": "tsc --emitDeclarationOnly --outDir dist",
+    "check-types": "tsc --noEmit",
+    "prepublishOnly": "bun run build"
+  },
+  "keywords": [
+    "opencode",
+    "ai",
+    "wallet",
+    "balance",
+    "tracker",
+    "plugin",
+    "cli",
+    "openai",
+    "anthropic"
+  ],
+  "author": "kapishdima <kapishdima@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kapishdima/ai-ledger.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kapishdima/ai-ledger/issues"
+  },
+  "homepage": "https://github.com/kapishdima/ai-ledger#readme",
+  "dependencies": {
+    "@clack/prompts": "^0.9.1",
+    "@opencode-ai/plugin": "^1.2.15",
+    "@opencode-ai/sdk": "^1.2.15",
+    "drizzle-orm": "^0.38.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.2",
+    "bun-types": "latest",
+    "drizzle-kit": "^0.30.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18",
+    "bun": ">=1.0.0"
+  }
+}
