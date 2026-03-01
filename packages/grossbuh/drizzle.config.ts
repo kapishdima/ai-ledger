@@ -6,7 +6,7 @@ const dbPath = path.join(
   os.homedir(),
   ".config",
   "opencode",
-  "ai-ledger",
+  "grossbuh",
   "wallet.db",
 );
 

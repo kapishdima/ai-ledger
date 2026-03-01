@@ -4,7 +4,7 @@
 
 ### Структура пакета
 ```
-packages/ai-ledger/
+packages/grossbuh/
 ├── package.json              # Зависимости и скрипты
 ├── tsconfig.json             # TypeScript конфигурация
 ├── drizzle.config.ts         # Drizzle ORM конфигурация
@@ -31,7 +31,7 @@ packages/ai-ledger/
 - Логирует транзакции через `app.log()`
 
 #### База данных
-- **Путь**: `~/.config/opencode/ai-ledger/wallet.db`
+- **Путь**: `~/.config/opencode/grossbuh/wallet.db`
 - **Таблицы**: wallets, transactions
 - **Хранение**: SQLite + Drizzle ORM
 
@@ -54,7 +54,7 @@ packages/ai-ledger/
 ### Настройка разработки
 
 ```bash
-cd packages/ai-ledger
+cd packages/grossbuh
 bun install
 bun run check-types  # Проверка типов
 bun run build          # Сборка
@@ -71,8 +71,8 @@ bun run build          # Сборка
 
 #### Проверка БД
 ```bash
-sqlite3 ~/.config/opencode/ai-ledger/wallet.db "SELECT * FROM wallets;"
-sqlite3 ~/.config/opencode/ai-ledger/wallet.db "SELECT * FROM transactions;"
+sqlite3 ~/.config/opencode/grossbuh/wallet.db "SELECT * FROM wallets;"
+sqlite3 ~/.config/opencode/grossbuh/wallet.db "SELECT * FROM transactions;"
 ```
 
 ### Известные проблемы
@@ -93,10 +93,10 @@ sqlite3 ~/.config/opencode/ai-ledger/wallet.db "SELECT * FROM transactions;"
 
 ### Файлы
 
-- `packages/ai-ledger/index.ts` (223 строки) - Основная логика плагина
-- `packages/ai-ledger/lib/db.ts` (175 строк) - Работа с БД
-- `packages/ai-ledger/lib/providers.ts` (21 строка) - Обнаружение провайдеров
-- `packages/ai-ledger/lib/format.ts` (103 строки) - Форматирование вывода
-- `packages/ai-ledger/README.md` - Документация
+- `packages/grossbuh/index.ts` (223 строки) - Основная логика плагина
+- `packages/grossbuh/lib/db.ts` (175 строк) - Работа с БД
+- `packages/grossbuh/lib/providers.ts` (21 строка) - Обнаружение провайдеров
+- `packages/grossbuh/lib/format.ts` (103 строки) - Форматирование вывода
+- `packages/grossbuh/README.md` - Документация
 
 **Итого**: 6 файлов, ~600 строк кода

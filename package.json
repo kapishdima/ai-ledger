@@ -1,5 +1,5 @@
 {
-  "name": "ai-ledger",
+  "name": "grossbuh",
   "private": true,
   "scripts": {
     "build": "turbo run build",

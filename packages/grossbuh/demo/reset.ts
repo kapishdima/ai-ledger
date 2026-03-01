@@ -1,15 +1,15 @@
 /**
- * demo/reset.ts — wipe all ai-ledger state for a clean demo start.
+ * demo/reset.ts — wipe all grossbuh state for a clean demo start.
  * Run: bun demo/reset.ts
  */
 import fs from "node:fs"
 import path from "node:path"
 import os from "node:os"
 
-const DB_PATH = path.join(os.homedir(), ".config", "opencode", "ai-ledger", "wallet.db")
+const DB_PATH = path.join(os.homedir(), ".config", "opencode", "grossbuh", "wallet.db")
 const CONFIG_PATH = path.join(os.homedir(), ".config", "opencode", "opencode.json")
 
-console.log("Resetting ai-ledger demo state...\n")
+console.log("Resetting grossbuh demo state...\n")
 
 // 1. Remove wallet database
 if (fs.existsSync(DB_PATH)) {
@@ -23,7 +23,7 @@ if (fs.existsSync(DB_PATH)) {
 if (fs.existsSync(CONFIG_PATH)) {
   const config = JSON.parse(fs.readFileSync(CONFIG_PATH, "utf8"))
   const before = config.plugin ?? []
-  config.plugin = before.filter((p: string) => p !== "@kapishdima/ai-ledger")
+  config.plugin = before.filter((p: string) => p !== "grossbuh")
   fs.writeFileSync(CONFIG_PATH, JSON.stringify(config, null, 2))
   if (before.length !== config.plugin.length) {
     console.log("  ✓ Plugin removed from opencode.json")

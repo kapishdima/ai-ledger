@@ -53,7 +53,7 @@ function colorBar(spent: number, initial: number, width = 20): string {
 
 function printBalanceTable(wallets: any[]) {
   if (wallets.length === 0) {
-    log.warn("No wallets configured. Run: " + cyan("ai-ledger setup"))
+    log.warn("No wallets configured. Run: " + cyan("grossbuh setup"))
     return
   }
 
@@ -147,7 +147,7 @@ function getProviderInfo(id: string): { name: string; currency: string } {
 // ─── Commands ─────────────────────────────────────────────────────────────────
 
 async function cmdSetup() {
-  intro(bold("ai-ledger") + "  " + dim("balance tracker for OpenCode"))
+  intro(bold("grossbuh") + "  " + dim("balance tracker for OpenCode"))
 
   const s = spinner()
   s.start("Detecting AI providers…")
@@ -202,12 +202,12 @@ async function cmdSetup() {
       process.exit(0)
     }
 
-    const amount = parseFloat((result as string).trim())
+    const amount = result ? parseFloat((result as string).trim()) : NaN
     if (!isNaN(amount) && amount > 0) {
       await setWalletBalance(id, amount)
       log.success(`${name}: ${bold(green("$" + amount.toFixed(2)))}`)
     } else {
-      log.info(`${name}: skipped ${dim("— ai-ledger set " + id + " <amount>")}`)
+      log.info(`${name}: skipped ${dim("— grossbuh set " + id + " <amount>")}`)
     }
   }
 
@@ -218,14 +218,14 @@ async function cmdSetup() {
     try {
       const config = JSON.parse(fs.readFileSync(configPath, "utf8"))
       const existing: string[] = config.plugin ?? []
-      config.plugin = [...new Set([...existing, "@kapishdima/ai-ledger"])]
+      config.plugin = [...new Set([...existing, "grossbuh"])]
       fs.writeFileSync(configPath, JSON.stringify(config, null, 2))
       s.stop(green("✓") + " Plugin registered in opencode.json")
     } catch (err: any) {
       s.stop(yellow("⚠") + `  Could not update opencode.json: ${err.message}`)
     }
   } else {
-    log.warn(`opencode.json not found. Add ${cyan('"@kapishdima/ai-ledger"')} to the plugin array manually.`)
+    log.warn(`opencode.json not found. Add ${cyan('"grossbuh"')} to the plugin array manually.`)
   }
 
   outro(green("✓") + "  " + bold("Setup complete!") + "  Restart OpenCode to activate the plugin.")
@@ -239,7 +239,7 @@ async function cmdBalance() {
 
 async function cmdSet(provider: string, amount: number) {
   if (!provider) {
-    log.error("Usage: " + cyan("ai-ledger set <provider> <amount>"))
+    log.error("Usage: " + cyan("grossbuh set <provider> <amount>"))
     process.exit(1)
   }
   if (isNaN(amount) || amount < 0) {
@@ -257,7 +257,7 @@ async function cmdSet(provider: string, amount: number) {
     if (allWallets.length > 0) {
       log.info(`Known providers: ${allWallets.map(w => cyan(w.id)).join(", ")}`)
     } else {
-      log.info(`No providers configured. Run: ${cyan("ai-ledger setup")}`)
+      log.info(`No providers configured. Run: ${cyan("grossbuh setup")}`)
     }
     process.exit(1)
   }
@@ -268,7 +268,7 @@ async function cmdSet(provider: string, amount: number) {
 
 async function cmdAdd(provider: string, amount: number) {
   if (!provider) {
-    log.error("Usage: " + cyan("ai-ledger add <provider> <amount>"))
+    log.error("Usage: " + cyan("grossbuh add <provider> <amount>"))
     process.exit(1)
   }
   if (isNaN(amount) || amount <= 0) {
@@ -285,7 +285,7 @@ async function cmdAdd(provider: string, amount: number) {
     if (allWallets.length > 0) {
       log.info(`Known providers: ${allWallets.map(w => cyan(w.id)).join(", ")}`)
     } else {
-      log.info(`No providers configured. Run: ${cyan("ai-ledger setup")}`)
+      log.info(`No providers configured. Run: ${cyan("grossbuh setup")}`)
     }
     process.exit(1)
   }
@@ -304,7 +304,7 @@ async function cmdHistory(limit = 50) {
 
 function cmdHelp() {
   console.log()
-  console.log(`  ${bold(cyan("ai-ledger"))}  ${dim("— AI provider balance tracker for OpenCode")}`)
+  console.log(`  ${bold(cyan("grossbuh"))}  ${dim("— AI provider balance tracker for OpenCode")}`)
   console.log()
   console.log(`  ${bold("Commands:")}`)
   console.log(`    ${cyan("setup")}                    Detect providers, set balances, register plugin`)
@@ -315,11 +315,11 @@ function cmdHelp() {
   console.log(`    ${cyan("help")}                     Show this help`)
   console.log()
   console.log(`  ${bold("Examples:")}`)
-  console.log(`    ${dim("$")} ai-ledger setup`)
-  console.log(`    ${dim("$")} ai-ledger balance`)
-  console.log(`    ${dim("$")} ai-ledger set anthropic 20`)
-  console.log(`    ${dim("$")} ai-ledger add openai 10`)
-  console.log(`    ${dim("$")} ai-ledger history 20`)
+  console.log(`    ${dim("$")} grossbuh setup`)
+  console.log(`    ${dim("$")} grossbuh balance`)
+  console.log(`    ${dim("$")} grossbuh set anthropic 20`)
+  console.log(`    ${dim("$")} grossbuh add openai 10`)
+  console.log(`    ${dim("$")} grossbuh history 20`)
   console.log()
 }
 

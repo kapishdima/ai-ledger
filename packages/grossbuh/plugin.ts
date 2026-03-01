@@ -36,7 +36,7 @@ function formatChatSummary(
   const nameW = active.length > 0 ? Math.max(8, ...active.map(w => w.name.length)) : 8
   const divW  = nameW + BAR_WIDTH + 26
 
-  const header  = `─── ai-ledger · turn: -$${turnCost.toFixed(4)} (${providerID})`
+  const header  = `─── grossbuh · turn: -$${turnCost.toFixed(4)} (${providerID})`
   const periods = `    today: -$${spend.today.toFixed(4)}  ·  month: -$${spend.month.toFixed(4)}`
   const divider = "─".repeat(Math.max(divW, header.length))
 

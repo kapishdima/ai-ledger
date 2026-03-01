@@ -1,11 +1,11 @@
 {
-  "name": "@kapishdima/ai-ledger",
-  "version": "0.0.12",
+  "name": "grossbuh",
+  "version": "0.0.13",
   "description": "AI provider balance and spending tracker for OpenCode",
   "type": "module",
   "main": "dist/plugin.js",
   "bin": {
-    "ai-ledger": "dist/cli.js"
+    "grossbuh": "dist/cli.js"
   },
   "files": [
     "dist",
@@ -32,12 +32,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/kapishdima/ai-ledger.git"
+    "url": "https://github.com/kapishdima/grossbuh.git"
   },
   "bugs": {
-    "url": "https://github.com/kapishdima/ai-ledger/issues"
+    "url": "https://github.com/kapishdima/grossbuh/issues"
   },
-  "homepage": "https://github.com/kapishdima/ai-ledger#readme",
+  "homepage": "https://github.com/kapishdima/grossbuh#readme",
   "dependencies": {
     "@clack/prompts": "^0.9.1",
     "@opencode-ai/plugin": "^1.2.15",

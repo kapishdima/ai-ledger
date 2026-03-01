@@ -36,7 +36,7 @@ export function formatProgressBar(spent: number, initial: number): string {
 
 export function formatBalanceTable(wallets: Wallet[]): string {
   if (wallets.length === 0) {
-    return 'No wallets configured. Run: ai-ledger setup'
+    return 'No wallets configured. Run: grossbuh setup'
   }
 
   const header = ['Provider', 'Balance', 'Spent', 'Progress']
@@ -184,10 +184,10 @@ export function formatLedgerSetInstructions(providers: string[]): string {
     `Found ${providers.length} AI provider(s):`,
     '',
     ...providers.map(provider => {
-      return `  ai-ledger set ${provider} <amount>    - Set balance`
+      return `  grossbuh set ${provider} <amount>    - Set balance`
     }),
     '',
-    'Example: ai-ledger set openai 50.00',
+    'Example: grossbuh set openai 50.00',
   ]
 
   return lines.join('\n')

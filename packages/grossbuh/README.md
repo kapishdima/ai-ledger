@@ -1,4 +1,4 @@
-# ai-ledger
+# grossbuh
 
 AI provider balance and spending tracker for OpenCode
 
@@ -9,23 +9,23 @@ Track your AI API usage across multiple providers (OpenAI, Anthropic, Kimi, Mini
 - 🔍 **Automatic Provider Detection** - Detects configured AI providers from environment variables
 - 💰 **Balance Tracking** - Track spending and remaining balances in real-time
 - 📊 **Visual Progress Bars** - Unicode-based progress bars show usage at a glance
-- 💾 **Local SQLite Storage** - All data stored locally in `~/.config/opencode/ai-ledger/wallet.db`
+- 💾 **Local SQLite Storage** - All data stored locally in `~/.config/opencode/grossbuh/wallet.db`
 - 🎯 **Automatic Cost Deduction** - Automatically deducts costs from AI requests
 - 🏦 **Easy Top-ups** - Simple commands to add funds to any provider
 
 ## Installation
 
 ```bash
-npm install ai-ledger
+npm install grossbuh
 # or
-bun add ai-ledger
+bun add grossbuh
 ```
 
 Then add to your OpenCode configuration:
 
 ```json
 {
-  "plugins": ["ai-ledger"]
+  "plugins": ["grossbuh"]
 }
 ```
 
@@ -90,7 +90,7 @@ View all provider balances with visual progress bars:
 Once configured, the plugin automatically tracks all AI requests and deducts costs from your balances. You'll see log messages like:
 
 ```
-ai-ledger: openai (gpt-4): -$0.0023 | balance: $42.86
+grossbuh: openai (gpt-4): -$0.0023 | balance: $42.86
 ```
 
 ## Supported Providers
@@ -106,7 +106,7 @@ The plugin automatically detects and supports:
 
 Data is stored locally in SQLite at:
 ```
-~/.config/opencode/ai-ledger/wallet.db
+~/.config/opencode/grossbuh/wallet.db
 ```
 
 The database contains two tables:
@@ -134,4 +134,4 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## Support
 
-For issues and feature requests, please use the [GitHub issue tracker](https://github.com/yourusername/ai-ledger/issues).
+For issues and feature requests, please use the [GitHub issue tracker](https://github.com/yourusername/grossbuh/issues).

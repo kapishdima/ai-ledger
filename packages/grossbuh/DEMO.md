@@ -1,4 +1,4 @@
-# ai-ledger demo recording guide
+# grossbuh demo recording guide
 
 Full script for the intro video. Each section is one terminal "scene".
 Commands are intentionally short — copy-paste one line at a time.
@@ -19,13 +19,13 @@ Commands are intentionally short — copy-paste one line at a time.
 ## Scene 0 — Reset to clean state
 
 ```bash
-cd packages/ai-ledger
+cd packages/grossbuh
 ./demo-reset.sh
 ```
 
 Expected output:
 ```
-Resetting ai-ledger demo state...
+Resetting grossbuh demo state...
 
   ✓ wallet.db removed
   ✓ Plugin removed from opencode.json
@@ -42,15 +42,15 @@ Done! Ready to record.
 > Pause for 2 s, then type slowly.
 
 ```bash
-npm install -g @kapishdima/ai-ledger
+npm install -g grossbuh
 ```
 
-Expected: package installs, `ai-ledger` binary available globally.
+Expected: package installs, `grossbuh` binary available globally.
 
 > If recording locally without publishing, link instead:
 > ```bash
-> bun link          # inside packages/ai-ledger
-> bun link @kapishdima/ai-ledger --global
+> bun link          # inside packages/grossbuh
+> bun link grossbuh --global
 > ```
 
 ---
@@ -58,19 +58,19 @@ Expected: package installs, `ai-ledger` binary available globally.
 ## Scene 2 — Setup (the magic moment)
 
 ```bash
-ai-ledger setup
+grossbuh setup
 ```
 
 Expected output (with spinner):
 ```
-◆ ai-ledger setup
+◆ grossbuh setup
 ●  Detecting AI providers…
 ✓  Found 2 provider(s): anthropic, openai
 ●  Creating wallets…
 ✓  Wallets ready
 ●  Registering plugin in opencode.json…
 ✓  Plugin registered in opencode.json
-ℹ  Set initial balances with: ai-ledger set <provider> <amount>
+ℹ  Set initial balances with: grossbuh set <provider> <amount>
 ◆  Setup complete!
 ```
 
@@ -79,8 +79,8 @@ Expected output (with spinner):
 ## Scene 3 — Set initial balances
 
 ```bash
-ai-ledger set anthropic 20
-ai-ledger set openai 10
+grossbuh set anthropic 20
+grossbuh set openai 10
 ```
 
 Expected:
@@ -94,7 +94,7 @@ OpenAI: balance set to $10.00
 ## Scene 4 — Check starting balance
 
 ```bash
-ai-ledger balance
+grossbuh balance
 ```
 
 Expected (full wallets, empty progress bars):
@@ -120,7 +120,7 @@ Explain the concept of a merkle tree in 2 sentences.
 After the response completes, the **OpenCode log panel** (bottom) shows:
 
 ```
-[ai-ledger] anthropic (claude-sonnet-4-6): -$0.0234 | balance: $19.98
+[grossbuh] anthropic (claude-sonnet-4-6): -$0.0234 | balance: $19.98
 ```
 
 > Point the camera at the log panel for 3 s.
@@ -152,7 +152,7 @@ Run: bun dist/cli.js balance
 ## Scene 7 — Balance after spending
 
 ```bash
-ai-ledger balance
+grossbuh balance
 ```
 
 Expected (partially filled progress bars):
@@ -170,7 +170,7 @@ Expected (partially filled progress bars):
 ## Scene 8 — Transaction history
 
 ```bash
-ai-ledger history
+grossbuh history
 ```
 
 Expected — table with Date, Provider, Model, Cost, Tokens In, Tokens Out.
@@ -180,7 +180,7 @@ Expected — table with Date, Provider, Model, Cost, Tokens In, Tokens Out.
 ## Scene 9 — Top up a wallet
 
 ```bash
-ai-ledger add anthropic 10
+grossbuh add anthropic 10
 ```
 
 Expected:
@@ -189,7 +189,7 @@ Anthropic: $10.00 added → $29.79
 ```
 
 ```bash
-ai-ledger balance
+grossbuh balance
 ```
 
 Shows the refreshed balance. End recording here.
@@ -200,7 +200,7 @@ Shows the refreshed balance. End recording here.
 
 | Issue | Fix |
 |-------|-----|
-| `ai-ledger: command not found` | Run `bun link` in the package dir, then `bun link @kapishdima/ai-ledger --global` |
+| `grossbuh: command not found` | Run `bun link` in the package dir, then `bun link grossbuh --global` |
 | `wallet.db` still has data | Run `./demo-reset.sh` again |
-| OpenCode log doesn't show ai-ledger line | Check `~/.config/opencode/opencode.json` has `"@kapishdima/ai-ledger"` in `plugin` array; restart OpenCode |
-| `No wallets configured` in balance | Run `ai-ledger setup` then `ai-ledger set <provider> <amount>` |
+| OpenCode log doesn't show grossbuh line | Check `~/.config/opencode/opencode.json` has `"grossbuh"` in `plugin` array; restart OpenCode |
+| `No wallets configured` in balance | Run `grossbuh setup` then `grossbuh set <provider> <amount>` |

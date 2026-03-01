@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# demo-reset.sh — wipe all ai-ledger state for a clean demo start.
+# demo-reset.sh — wipe all grossbuh state for a clean demo start.
 # Usage: ./demo-reset.sh
 set -e
 

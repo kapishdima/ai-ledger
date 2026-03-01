@@ -1,30 +1,34 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@import "tailwindcss";
+
+@theme {
+  --color-bg:        #121211;
+  --color-surface:   #181816;
+  --color-surface-2: #1F1F1D;
+  --color-text:      #EAE6DF;
+  --color-text-2:    #7A7670;
+  --color-text-3:    #3C3830;
+  --color-mint:      #6DB896;
+  --color-amber:     #C9A86C;
+  --color-rose:      #C47A6A;
+  --color-border:    #232320;
+  --color-border-2:  #1A1A18;
+
+  --font-display: var(--font-display), Georgia, serif;
+  --font-body:    var(--font-body), system-ui, sans-serif;
+  --font-code:    var(--font-mono), "Courier New", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
-html,
 body {
-  max-width: 100vw;
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
   overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
@@ -32,19 +36,9 @@ a {
   text-decoration: none;
 }
 
-.imgDark {
-  display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
-
-  .imgLight {
-    display: none;
-  }
-  .imgDark {
-    display: unset;
-  }
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
 }
