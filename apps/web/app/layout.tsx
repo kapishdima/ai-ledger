@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Figtree, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next"
 
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
@@ -39,6 +40,7 @@ export default function RootLayout({
       <body className={`${instrumentSerif.variable} ${figtree.variable} ${jetbrainsMono.variable}`}>
         {children}
       </body>
+      <Analytics/>
     </html>
   );
 }
